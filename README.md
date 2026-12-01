@@ -241,7 +241,8 @@ delivery outcomes.
   Use `--no-publish-jekyll` to disable it for one run. Published essays are
   written using standard Jekyll posts and assets:
   * `docs/_posts/YYYY-MM-DD-<slug>.md` with front matter for preview metadata
-  * `docs/assets/essays/<slug>/<slug>.epub` for downloads
+  * `docs/assets/essays/<slug>/<slug>.epub` for downloads (the Build EPUB
+    Action adds `.azw3` and `.mobi` copies alongside; see below)
   * `docs/assets/essays/<slug>/images/content_*.jpg` for inline markdown images
   * `docs/assets/essays/<slug>/images/preview_1200x630.jpg` (and card variant)
   Index listing uses `paginator.posts` from `docs/index.html`.
@@ -323,6 +324,8 @@ Operational note:
 Essays pushed straight to `docs/_posts` on `main` are turned into EPUBs
 automatically by the **Build EPUB** GitHub Action, which embeds every image,
 applies the house stylesheet `docs/_posts/epub.css`, fills in the front
-matter, makes a cover if needed, commits the results and redeploys the site.
-`./build_epub.sh` runs the same builder locally. See
-[BUILDING_EPUBS.md](BUILDING_EPUBS.md) for the details.
+matter, makes a cover if needed, converts the EPUB into the other ebook
+formats (AZW3 and MOBI for Kindles), commits the results and redeploys the
+site. Which formats are built and offered for download is set in one file,
+`docs/_data/ebook_formats.yml`. `./build_epub.sh` runs the same builder
+locally. See [BUILDING_EPUBS.md](BUILDING_EPUBS.md) for the details.

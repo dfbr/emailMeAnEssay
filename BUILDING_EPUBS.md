@@ -1,6 +1,7 @@
-# Building an essay EPUB
+# Building an essay EPUB (and the other ebook formats)
 
-How an essay in `docs/_posts` becomes the downloadable EPUB on dfbr.co.uk.
+How an essay in `docs/_posts` becomes the downloadable EPUB, AZW3 and MOBI
+files on dfbr.co.uk.
 This applies to essays written by hand or by an AI assistant and committed
 straight to the repo. (`essay_emailer.py` has its own EPUB builder; see the
 README.)
@@ -14,8 +15,10 @@ The **Build EPUB** GitHub Action (`.github/workflows/build-epub.yml`) then:
 1. fills in the front matter the site needs (below);
 2. makes a cover if the essay has none;
 3. builds the EPUB with every image embedded and the house stylesheet;
-4. checks it, and commits the EPUB, cover and front matter back to `main`;
-5. redeploys the site, so the download link works a few minutes later.
+4. checks it, then converts it into the other enabled formats (AZW3 and
+   MOBI, for Kindles) and checks those;
+5. commits the ebooks, cover and front matter back to `main`;
+6. redeploys the site, so the download links work a few minutes later.
 
 **Then `git pull`** before you edit that essay again, because the Action will
 have edited its front matter.
@@ -31,9 +34,12 @@ missing image, an image host refusing the download, or an epubcheck error.
 | `docs/_posts/<post>.md` | that essay |
 | a file in `docs/assets/essays/<slug>/` (an image, the cover) | that essay |
 | `docs/_posts/epub.css`, `.github/scripts/build_epub.py`, `.github/scripts/epub_ids.lua` or `make_cover.py` | every essay |
+| `docs/_data/ebook_formats.yml` | every essay's other formats, converted from its existing EPUB (the EPUBs are not rebuilt) |
 
 To rebuild by hand: **Actions → Build EPUB → Run workflow**, then give post
-file names separated by spaces, or `all`.
+file names separated by spaces, or `all`, and pick a mode: `full` rebuilds
+everything, `formats-only` just converts the existing EPUBs into the other
+enabled formats.
 
 Deleting an essay does not delete its EPUB; remove that yourself if you want
 it gone.
@@ -46,6 +52,7 @@ Each essay has a markdown post and a folder of assets with the same slug:
 docs/_posts/YYYY-MM-DD-<slug>.md          the essay (Jekyll post)
 docs/assets/essays/<slug>/
     <slug>.epub                           built by the Action
+    <slug>.azw3, <slug>.mobi              converted from the EPUB by the Action
     cover.jpg                             1600×2400; yours, or made by the Action
     images/
         preview_1200x630.jpg              site preview
@@ -135,7 +142,41 @@ python make_cover.py <background.jpg> docs/assets/essays/<slug> \
 This writes `cover.jpg` and both preview images. Replacing `cover.jpg` later
 and pushing rebuilds the EPUB with the new cover.
 
-## 5. The house stylesheet
+## 5. Ebook formats
+
+`docs/_data/ebook_formats.yml` is the one place that says which formats are
+made and offered. The builder reads it, and so does the website: each
+essay's page and the front page show a download link for every enabled
+format, in the order listed, as long as that essay's file exists.
+
+| Format | What it's for |
+|---|---|
+| EPUB | The master copy. Apple Books, Kobo, Google Play Books, most e-readers; also what you email to a Kindle (Send to Kindle converts it). |
+| AZW3 | Kindle's modern format (KF8). Copy to a Kindle by USB. |
+| MOBI | Old Kindle format, but the one the Kindle's Experimental Browser downloads and opens directly. Built as a "dual" file: KF7 for old Kindles plus a KF8 copy that newer ones use. |
+
+How it works:
+
+- The EPUB is always built and checked first, and the other formats are
+  converted from it with Calibre's `ebook-convert`, using the
+  `convert_options` in the YAML. Each converted file is checked: it must be a
+  valid Mobipocket/KF8 book that Calibre can read back, with no background
+  colour behind the text.
+- All formats share one path, the post's `epub_download` with the
+  extension swapped. There are no per-format front matter fields.
+
+Changing what's offered:
+
+- **Stop offering a format:** set `enabled: false` and push. Its links
+  disappear when the site rebuilds; the files stay in the repo until you
+  delete them.
+- **Offer only one format:** disable the others. If you keep only AZW3 or
+  MOBI, the EPUB is still built (the others come from it) but not published.
+- **Add a format back, or a new one Calibre can write:** enable or add it and
+  push. The Action converts every essay's existing EPUB into it without
+  rebuilding the EPUBs.
+
+## 6. The house stylesheet
 
 `docs/_posts/epub.css` is pandoc's default EPUB stylesheet without the page
 background colour. Some pandoc versions add `background-color: #fdfdfd` to
@@ -145,7 +186,7 @@ so the book looks the same whichever pandoc builds it. If you change how books
 look, edit `epub.css`, keep every rule you still need in it, and push: every
 EPUB is rebuilt.
 
-## 6. Checks
+## 7. Checks
 
 The builder refuses to write an EPUB unless:
 
@@ -153,7 +194,8 @@ The builder refuses to write an EPUB unless:
 - no stylesheet or inline style puts a background colour behind text
   (`transparent` is fine, as is the colour used to draw a horizontal rule);
 - [epubcheck](https://pypi.org/project/epubcheck/) reports no errors
-  (warnings are shown but allowed).
+  (warnings are shown but allowed);
+- each converted format (AZW3, MOBI) passes the checks in section 5.
 
 `epub_ids.lua` stops a common epubcheck error: when an essay has no level-1
 headings, pandoc wraps it in a section named after the title, and a heading
@@ -171,10 +213,13 @@ The Action runs the same script as this, so the results match:
 ./build_epub.sh docs/_posts/YYYY-MM-DD-<slug>.md
 ./build_epub.sh --all
 PANDOC=/usr/local/bin/pandoc ./build_epub.sh docs/_posts/YYYY-MM-DD-<slug>.md
+./build_epub.sh --formats-only --all     # just convert existing EPUBs
 ```
 
 Requirements:
 
 - pandoc 3.x (the Action uses 3.13)
 - Python 3.10+ with Pillow and PyYAML: `pip install pillow pyyaml`
+- Calibre, for formats other than EPUB (`ebook-convert` on the PATH; the
+  Action installs it with `apt-get install calibre`)
 - optional: `pip install epubcheck` (needs Java) to validate
