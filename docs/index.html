@@ -22,7 +22,7 @@ title: Essay Library
     <p>{{ post.preview_text | default: post.excerpt }}</p>
     <p class="actions">
       <a href="{{ post.url | relative_url }}">Read online</a>
-      {% if post.epub_download %}<a href="{{ post.epub_download | relative_url }}">Download EPUB</a>{% endif %}
+      {% include downloads.html post=post %}
     </p>
   </li>
 {% endfor %}

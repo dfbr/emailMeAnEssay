@@ -19,16 +19,27 @@ For each post it:
    contents page and the book metadata.
 5. Checks the result: every image embedded, no background colour behind the
    text, and no epubcheck errors.
+6. Converts the EPUB into the other enabled formats (AZW3, MOBI...) with
+   Calibre's ebook-convert, and checks each of those too.
 
-Nothing is written (EPUB, cover or front matter) unless every check passes.
+Which formats are built and published is set in one place,
+docs/_data/ebook_formats.yml, which the website reads as well. The EPUB is
+always built, since the others are converted from it, but it is only
+published when enabled there.
+
+Nothing is written (book files, cover or front matter) unless every check passes.
 
 Usage
     python .github/scripts/build_epub.py docs/_posts/2026-11-05-remember-remember.md [more...]
     python .github/scripts/build_epub.py --all
     python .github/scripts/build_epub.py --from-push-event   # used by the Action
+    python .github/scripts/build_epub.py --formats-only --all
+        # convert each essay's existing EPUB into the other enabled formats,
+        # without rebuilding the EPUB (for back-filling a newly enabled format)
 
-Requirements: pandoc 3.x, Python 3.10+, Pillow, PyYAML, and for validation
-epubcheck (pip install epubcheck; needs Java).
+Requirements: pandoc 3.x, Python 3.10+, Pillow, PyYAML, Calibre (ebook-convert)
+for formats other than EPUB, and for validation epubcheck (pip install
+epubcheck; needs Java).
 """
 
 from __future__ import annotations
@@ -57,6 +68,7 @@ POSTS = DOCS / "_posts"
 ESSAYS = DOCS / "assets" / "essays"
 CSS = POSTS / "epub.css"
 ID_FILTER = Path(__file__).with_name("epub_ids.lua")
+FORMATS_FILE = DOCS / "_data" / "ebook_formats.yml"
 SITE = "https://essays.dfbr.co.uk"
 PUBLISHER = "dfbr.co.uk"
 LANG = "en-GB"
@@ -64,6 +76,10 @@ USER_AGENT = "emailMeAnEssay-epub-builder/2.0 (+https://essays.dfbr.co.uk)"
 
 # Changing any of these rebuilds every essay.
 GLOBAL_INPUTS = {"docs/_posts/epub.css", ".github/scripts/build_epub.py", ".github/scripts/epub_ids.lua", "make_cover.py"}
+# Changing this converts every essay's existing EPUB into the enabled formats
+# (the EPUBs themselves are not rebuilt).
+FORMATS_INPUT = "docs/_data/ebook_formats.yml"
+BOOK_EXTENSIONS = (".epub", ".azw3", ".mobi", ".azw", ".kfx", ".pdf")
 
 MD_URL = r"<?((?:[^()\s<>]|\([^()\s]*\))+)>?"
 MD_IMAGE = re.compile(r"(!\[[^\]]*\]\(\s*)" + MD_URL + r"((?:\s+\"[^\"]*\")?\s*\))")
@@ -278,13 +294,70 @@ def make_cover(fm: dict, body: str, epub: Path, tmp: Path) -> tuple[Path, list[t
 
 
 # --------------------------------------------------------------------------
+# Formats (docs/_data/ebook_formats.yml)
+# --------------------------------------------------------------------------
+
+def load_formats() -> list[dict]:
+    """The enabled formats, in the order listed in the config."""
+    if not FORMATS_FILE.is_file():
+        raise BuildError(f"missing {FORMATS_FILE.relative_to(ROOT)}")
+    data = yaml.safe_load(FORMATS_FILE.read_text(encoding="utf-8")) or {}
+    formats = []
+    for entry in data.get("formats") or []:
+        if not isinstance(entry, dict) or not re.fullmatch(r"[a-z0-9]+", str(entry.get("id", ""))):
+            raise BuildError(f"bad entry in {FORMATS_FILE.name}: {entry!r}")
+        if entry.get("enabled", True):
+            formats.append(entry)
+    if not formats:
+        raise BuildError(f"no formats are enabled in {FORMATS_FILE.name}")
+    return formats
+
+
+def epub_enabled(formats: list[dict]) -> bool:
+    return any(f["id"] == "epub" for f in formats)
+
+
+def converted_formats(formats: list[dict]) -> list[dict]:
+    return [f for f in formats if f["id"] != "epub"]
+
+
+def convert(epub: Path, fmt: dict, tmp: Path) -> Path:
+    """Convert a checked EPUB to another format with Calibre, and check the result."""
+    exe = shutil.which("ebook-convert")
+    if not exe:
+        raise BuildError(f"Calibre's ebook-convert is needed to make {fmt['id'].upper()} "
+                         "(install Calibre, or disable the format in docs/_data/ebook_formats.yml)")
+    out = tmp / f"out.{fmt['id']}"
+    options = [str(o) for o in fmt.get("convert_options") or []]
+    env = dict(os.environ, QT_QPA_PLATFORM="offscreen")
+    result = subprocess.run([exe, str(epub), str(out), *options], capture_output=True, text=True, env=env)
+    if result.returncode or not out.is_file():
+        tail = "\n      ".join((result.stderr or result.stdout).strip().splitlines()[-8:])
+        raise BuildError(f"ebook-convert to {fmt['id']} failed (exit {result.returncode}):\n      {tail}")
+    data = out.read_bytes()
+    if fmt["id"] in ("mobi", "azw3", "azw") and data[60:68] != b"BOOKMOBI":
+        raise BuildError(f"the {fmt['id']} file is not a valid Mobipocket/KF8 book")
+
+    # Read it back into an EPUB to check it opens and has no background colour behind the text.
+    back = tmp / f"check-{fmt['id']}.epub"
+    result = subprocess.run([exe, str(out), str(back)], capture_output=True, text=True, env=env)
+    if result.returncode or not back.is_file():
+        raise BuildError(f"the {fmt['id']} file could not be read back by Calibre")
+    with zipfile.ZipFile(back) as z:
+        images = [n for n in z.namelist() if n.lower().endswith((".jpg", ".jpeg", ".png", ".gif"))]
+        check_no_background(z, calibre=True)
+    print(f"    {fmt['id']}: ok, {len(images)} images, {len(data) // 1024} KB")
+    return out
+
+
+# --------------------------------------------------------------------------
 # Checks on the built EPUB
 # --------------------------------------------------------------------------
 
 ALLOWED_BACKGROUND = {"transparent", "none", "inherit", "initial", "unset"}
 
 
-def check_no_background(z: zipfile.ZipFile) -> None:
+def check_no_background(z: zipfile.ZipFile, calibre: bool = False) -> None:
     problems = []
     for name in z.namelist():
         if name.endswith(".css"):
@@ -294,7 +367,9 @@ def check_no_background(z: zipfile.ZipFile) -> None:
                 for prop, value in re.findall(r"(background(?:-color)?)\s*:\s*([^;]+)", decls):
                     value = value.strip().lower().replace("!important", "").strip()
                     # A horizontal rule is drawn with a background colour; that is not behind text.
-                    if value not in ALLOWED_BACKGROUND and selector != "hr":
+                    # Calibre gives each rule a generated class name (hr becomes .calibre12).
+                    is_rule = selector == "hr" or (calibre and re.fullmatch(r"\.calibre\d*", selector) and "height" in decls)
+                    if value not in ALLOWED_BACKGROUND and not is_rule:
                         problems.append(f"{name}: {selector} {{ {prop}: {value} }}")
         elif name.endswith((".xhtml", ".html")):
             html = z.read(name).decode("utf-8", "replace")
@@ -326,8 +401,8 @@ def run_epubcheck(path: Path, required: bool) -> None:
 # Build one post
 # --------------------------------------------------------------------------
 
-def build(post: Path, require_epubcheck: bool) -> list[Path]:
-    """Build one post. Returns the files written."""
+def build(post: Path, require_epubcheck: bool, formats: list[dict]) -> list[Path]:
+    """Build one post in every enabled format. Returns the files written."""
     if not CSS.is_file():
         raise BuildError(f"missing house stylesheet {CSS.relative_to(ROOT)}")
     text = post.read_text(encoding="utf-8")
@@ -431,10 +506,15 @@ def build(post: Path, require_epubcheck: bool) -> list[Path]:
             check_no_background(z)
         run_epubcheck(out, require_epubcheck)
 
+        # 6. The other formats, converted from the checked EPUB.
+        books = [(out, epub)] if epub_enabled(formats) else []
+        books += [(convert(out, fmt, tmp), epub.with_suffix("." + fmt["id"])) for fmt in converted_formats(formats)]
+
         # All good: install everything.
         epub.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(out, epub)
-        written.append(epub)
+        for src, dest in books:
+            shutil.copyfile(src, dest)
+            written.append(dest)
         for src, dest in installs:
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src, dest)
@@ -442,7 +522,30 @@ def build(post: Path, require_epubcheck: bool) -> list[Path]:
         if new_text != text:
             post.write_text(new_text, encoding="utf-8")
             written.append(post)
-        print(f"    ok: {len(media)} images embedded, {epub.stat().st_size // 1024} KB, {count} words")
+        print(f"    ok: {len(media)} images embedded, {out.stat().st_size // 1024} KB EPUB, {count} words; "
+              f"published: {', '.join(f['id'] for f in formats)}")
+    return written
+
+
+def build_formats_only(post: Path, formats: list[dict]) -> list[Path]:
+    """Convert a post's existing EPUB into the other enabled formats, leaving
+    the EPUB and the post untouched. For back-filling a newly enabled format."""
+    fm = read_fm(split_post(post.read_text(encoding="utf-8"))[0])
+    epub_rel = str(fm.get("epub_download") or "").strip()
+    if not epub_rel.endswith(".epub"):
+        raise BuildError("no epub_download in the front matter; build it in full first")
+    epub = DOCS / epub_rel.lstrip("/")
+    if not epub.is_file():
+        raise BuildError(f"{epub.relative_to(ROOT)} does not exist; build it in full first")
+    print(f"== {post.name}: converting {epub.relative_to(ROOT)}")
+    written: list[Path] = []
+    with tempfile.TemporaryDirectory() as tmp_name:
+        tmp = Path(tmp_name)
+        books = [(convert(epub, fmt, tmp), epub.with_suffix("." + fmt["id"])) for fmt in converted_formats(formats)]
+        for src, dest in books:
+            shutil.copyfile(src, dest)
+            written.append(dest)
+    print(f"    ok: {', '.join(d.suffix[1:] for _, d in books) or 'nothing to convert'}")
     return written
 
 
@@ -454,8 +557,9 @@ def all_posts() -> list[Path]:
     return sorted(POSTS.glob("*.md"))
 
 
-def posts_from_push_event() -> list[Path]:
-    """Posts affected by the commits in the push that triggered the Action."""
+def posts_from_push_event() -> tuple[list[Path], list[Path]]:
+    """Posts affected by the commits in the push that triggered the Action:
+    (posts to build in full, posts whose existing EPUB only needs converting)."""
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
     changed: set[str] = set()
     for commit in event.get("commits", []):
@@ -463,7 +567,7 @@ def posts_from_push_event() -> list[Path]:
         changed.update(commit.get("modified", []))
     if changed & GLOBAL_INPUTS:
         print("A shared input changed (" + ", ".join(sorted(changed & GLOBAL_INPUTS)) + "): rebuilding every essay.")
-        return all_posts()
+        return all_posts(), []
 
     posts: set[Path] = set()
     asset_dirs: set[str] = set()
@@ -471,7 +575,7 @@ def posts_from_push_event() -> list[Path]:
         p = ROOT / name
         if name.startswith("docs/_posts/") and name.endswith(".md") and p.is_file():
             posts.add(p)
-        elif name.startswith("docs/assets/essays/") and not name.endswith(".epub"):
+        elif name.startswith("docs/assets/essays/") and not name.lower().endswith(BOOK_EXTENSIONS):
             parts = Path(name).relative_to("docs/assets/essays").parts
             if len(parts) > 1:  # a file inside an essay's own folder
                 asset_dirs.add(parts[0])
@@ -485,7 +589,13 @@ def posts_from_push_event() -> list[Path]:
         epub_dir = Path(str(fm.get("epub_download") or "").lstrip("/")).parent.name
         if slug_of(post) in asset_dirs or epub_dir in asset_dirs:
             posts.add(post)
-    return sorted(posts)
+    convert_only: list[Path] = []
+    if FORMATS_INPUT in changed:
+        # Essays changed in the same push get a full build; the rest only need
+        # their existing EPUB converted into any newly enabled format.
+        print(f"{FORMATS_INPUT} changed: converting every essay into the enabled formats.")
+        convert_only = [p for p in all_posts() if p not in posts]
+    return sorted(posts), convert_only
 
 
 def main() -> int:
@@ -494,34 +604,50 @@ def main() -> int:
     parser.add_argument("--all", action="store_true", help="Build every post")
     parser.add_argument("--from-push-event", action="store_true",
                         help="Build the posts changed by the push in $GITHUB_EVENT_PATH (GitHub Actions)")
+    parser.add_argument("--formats-only", action="store_true",
+                        help="Don't rebuild: convert each post's existing EPUB into the other enabled formats")
     parser.add_argument("--require-epubcheck", action="store_true", help="Fail if epubcheck is not installed")
     parser.add_argument("--written-list", help="Append the paths of files written to this file")
     args = parser.parse_args()
 
+    try:
+        formats = load_formats()
+    except (BuildError, yaml.YAMLError) as err:
+        print(f"FAILED: {err}", file=sys.stderr)
+        return 1
+    print("Formats: " + ", ".join(f["id"] for f in formats))
+
+    convert_only: list[Path] = []
     if args.all:
         posts = all_posts()
     elif args.from_push_event:
-        posts = posts_from_push_event()
+        posts, convert_only = posts_from_push_event()
     else:
         posts = []
         for name in args.posts:
             p = Path(name)
             posts.append(p if p.is_file() else POSTS / p.name)
-    if not posts:
+    if args.formats_only:
+        posts, convert_only = [], posts
+    if not posts and not convert_only:
         print("No essays to build.")
         return 0
 
     failures, written = [], []
-    for post in posts:
+    jobs = [(p, False) for p in posts] + [(p, True) for p in convert_only]
+    for post, only_convert in jobs:
         try:
-            written += build(post.resolve(), args.require_epubcheck)
+            if only_convert:
+                written += build_formats_only(post.resolve(), formats)
+            else:
+                written += build(post.resolve(), args.require_epubcheck, formats)
         except (BuildError, subprocess.CalledProcessError, OSError, yaml.YAMLError) as err:
             failures.append(post.name)
             print(f"    FAILED: {err}", file=sys.stderr)
     if args.written_list:
         with open(args.written_list, "a", encoding="utf-8") as f:
             f.writelines(f"{p.relative_to(ROOT).as_posix()}\n" for p in written)
-    print(f"\nBuilt {len(posts) - len(failures)} of {len(posts)} essay(s).")
+    print(f"\nBuilt {len(jobs) - len(failures)} of {len(jobs)} essay(s).")
     if failures:
         print("Failed: " + ", ".join(failures), file=sys.stderr)
     return 1 if failures else 0

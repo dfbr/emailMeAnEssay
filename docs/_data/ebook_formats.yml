@@ -1,0 +1,43 @@
+# Ebook formats: the one place that says which formats are built and offered.
+#
+# Read by both:
+#   - .github/scripts/build_epub.py (the builder): builds every enabled format;
+#   - the site (docs/_includes/downloads.html): shows a download link for each
+#     enabled format whose file exists, in the order listed here.
+#
+# To stop offering a format, set `enabled: false` and push. Its links vanish
+# at the next site build; existing files are left in place (delete them by
+# hand if you want them gone). To start offering one again, set it back to
+# true and push: the Build EPUB Action converts every essay's existing EPUB
+# into the newly enabled formats without rebuilding the EPUBs themselves.
+#
+# The EPUB is always built, because the other formats are converted from it
+# (with Calibre's ebook-convert). With `epub` disabled it is built, used for
+# the conversions and then thrown away, not published.
+#
+# All formats share one base path: the post's `epub_download` front matter,
+# with `.epub` swapped for each format's extension, e.g.
+#   /assets/essays/<slug>/<slug>.epub
+#   /assets/essays/<slug>/<slug>.azw3
+#   /assets/essays/<slug>/<slug>.mobi
+
+formats:
+  - id: epub
+    enabled: true
+    label: EPUB
+    description: "For Apple Books, Kobo, Google Play Books and most e-readers. Also the format to email to a Kindle."
+
+  - id: azw3
+    enabled: true
+    label: AZW3 (Kindle)
+    description: "Kindle's modern format (KF8). Copy to a Kindle by USB, or try downloading it in the Kindle's browser."
+    # Extra options passed to Calibre's ebook-convert.
+    convert_options: ["--output-profile", "kindle_pw3"]
+
+  - id: mobi
+    enabled: true
+    label: MOBI (Kindle)
+    description: "Older Kindle format. Downloads and opens directly in the Kindle's Experimental Browser, and works on every Kindle."
+    # "both" makes a dual file: plain KF7 for old Kindles plus a KF8 copy that
+    # newer Kindles use, so the formatting is as good as the AZW3.
+    convert_options: ["--output-profile", "kindle_pw3", "--mobi-file-type", "both"]

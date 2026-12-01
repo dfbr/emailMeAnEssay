@@ -1,0 +1,25 @@
+{%- comment -%}
+  Download links for one essay, one per format enabled in
+  _data/ebook_formats.yml, in the order listed there. A link appears only if
+  that file is actually in the site, so a format that hasn't been built yet
+  for an essay simply has no link.
+
+  All formats share the post's epub_download path, with ".epub" swapped for
+  the format's extension.
+
+  Usage: {% include downloads.html post=post %}   (or post=page)
+{%- endcomment -%}
+{%- assign dl_post = include.post -%}
+{%- if dl_post.epub_download and dl_post.epub_download != blank -%}
+  {%- assign dl_base = dl_post.epub_download | strip -%}
+  {%- assign dl_cut = dl_base.size | minus: 5 -%}
+  {%- assign dl_stem = dl_base | slice: 0, dl_cut -%}
+  {%- for format in site.data.ebook_formats.formats -%}
+    {%- if format.enabled == false -%}{%- continue -%}{%- endif -%}
+    {%- capture dl_url -%}{{ dl_stem }}.{{ format.id }}{%- endcapture -%}
+    {%- assign dl_file = site.static_files | where: "path", dl_url | first -%}
+    {%- if dl_file %}
+        <a href="{{ dl_url | relative_url }}" title="{{ format.description | escape }}" download>Download {{ format.label }}</a>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

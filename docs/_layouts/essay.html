@@ -14,9 +14,7 @@ layout: default
       {% endif %}
       {% if page.generated_at %}<p class="meta">Generated {{ page.generated_at }}</p>{% endif %}
       <p class="actions">
-        {% if page.epub_download and page.epub_download != blank %}
-        <a href="{{ page.epub_download | relative_url }}">Download EPUB</a>
-        {% endif %}
+        {% include downloads.html post=page %}
       </p>
     </div>
   </header>

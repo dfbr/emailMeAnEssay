@@ -1,11 +1,15 @@
 name: Build EPUB
 
-# Builds the EPUB for every essay added or changed in a push to main, with all
-# images embedded and the house stylesheet (docs/_posts/epub.css), fixes the
+# Builds the ebooks for every essay added or changed in a push to main: the
+# EPUB, with all images embedded and the house stylesheet (docs/_posts/epub.css),
+# plus the other formats enabled in docs/_data/ebook_formats.yml (AZW3, MOBI),
+# converted from it with Calibre. It also fixes the
 # essay's front matter (epub_download, layout, word_count...), makes a cover if
 # there is none, commits the results straight to main and redeploys the site.
 #
 # Changing epub.css, the build script or make_cover.py rebuilds every essay.
+# Changing docs/_data/ebook_formats.yml converts every essay's existing EPUB
+# into the enabled formats (the EPUBs themselves are not rebuilt).
 # Run it by hand from the Actions tab to rebuild particular essays, or "all".
 #
 # After this runs, `git pull` before editing an essay again: the bot will have
@@ -18,6 +22,9 @@ on:
       - "docs/_posts/**"
       - "docs/assets/essays/**"
       - "!docs/assets/essays/**/*.epub"
+      - "!docs/assets/essays/**/*.azw3"
+      - "!docs/assets/essays/**/*.mobi"
+      - "docs/_data/ebook_formats.yml"
       - ".github/scripts/build_epub.py"
       - ".github/scripts/epub_ids.lua"
       - "make_cover.py"
@@ -26,6 +33,11 @@ on:
       posts:
         description: 'Post file names in docs/_posts, separated by spaces, or "all"'
         required: true
+      mode:
+        description: "full: rebuild the EPUB and every enabled format. formats-only: convert the existing EPUBs into the other enabled formats"
+        type: choice
+        options: ["full", "formats-only"]
+        default: "full"
 
 permissions:
   contents: write  # commit the EPUBs and front matter
@@ -64,14 +76,25 @@ jobs:
           distribution: temurin
           java-version: "21"
 
+      # ebook-convert makes the AZW3 and MOBI files. Only needed when a format
+      # other than EPUB is enabled, but cheap enough to install every time.
+      - name: Install Calibre
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends calibre > /dev/null
+          ebook-convert --version | head -1
+
       - name: Install Python packages
         run: pip install --quiet pillow pyyaml epubcheck
 
       - name: Build EPUBs
         env:
           POSTS: ${{ inputs.posts }}
+          MODE: ${{ inputs.mode }}
+          QT_QPA_PLATFORM: offscreen
         run: |
           args=(--require-epubcheck --written-list "$RUNNER_TEMP/written.txt")
+          [ "$MODE" = "formats-only" ] && args+=(--formats-only)
           if [ "${{ github.event_name }}" = "push" ]; then
             args+=(--from-push-event)
           elif [ "$POSTS" = "all" ]; then
@@ -86,7 +109,7 @@ jobs:
           {
             echo "## EPUB build"
             echo '```'
-            grep -E '^(==|    (ok|FAILED|cover: generated)|Built|Failed)' "$RUNNER_TEMP/build.log"
+            grep -E '^(Formats|==|    (ok|FAILED|cover: generated|[a-z0-9]+: ok)|Built|Failed)' "$RUNNER_TEMP/build.log"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           echo "status=$status" >> "$GITHUB_ENV"
@@ -132,5 +155,5 @@ jobs:
       - name: Report failures
         if: env.status != '0'
         run: |
-          echo "::error::Some EPUBs failed to build; see the Build EPUBs step."
+          echo "::error::Some ebooks failed to build; see the Build EPUBs step."
           exit 1
