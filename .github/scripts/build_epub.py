@@ -50,6 +50,7 @@ import json
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -321,22 +322,73 @@ def converted_formats(formats: list[dict]) -> list[dict]:
     return [f for f in formats if f["id"] != "epub"]
 
 
-def convert(epub: Path, fmt: dict, tmp: Path) -> Path:
-    """Convert a checked EPUB to another format with Calibre, and check the result."""
+def mobi_exth(data: bytes) -> list[dict[int, list[bytes]]]:
+    """The EXTH metadata of a Mobipocket/KF8 file: one dict (record type ->
+    values) per header; a dual MOBI has two, for the KF7 and the KF8 part."""
+    count = struct.unpack(">H", data[76:78])[0]
+    offsets = [struct.unpack(">I", data[78 + i * 8:82 + i * 8])[0] for i in range(count)] + [len(data)]
+
+    def header(rec: int) -> dict[int, list[bytes]]:
+        r0 = data[offsets[rec]:offsets[rec + 1]]
+        out: dict[int, list[bytes]] = {}
+        if len(r0) < 132 or r0[16:20] != b"MOBI" or not struct.unpack(">I", r0[128:132])[0] & 0x40:
+            return out
+        e = r0[16 + struct.unpack(">I", r0[20:24])[0]:]
+        if e[:4] != b"EXTH":
+            return out
+        pos = 12
+        for _ in range(struct.unpack(">I", e[8:12])[0]):
+            kind, length = struct.unpack(">II", e[pos:pos + 8])
+            out.setdefault(kind, []).append(e[pos + 8:pos + length])
+            pos += length
+        return out
+
+    headers = [header(0)]
+    kf8 = headers[0].get(121)  # KF8 boundary in a dual MOBI
+    if kf8 and len(kf8[0]) == 4 and struct.unpack(">I", kf8[0])[0] < count:
+        headers.append(header(struct.unpack(">I", kf8[0])[0]))
+    return headers
+
+
+def epub_has_cover(epub: Path) -> bool:
+    with zipfile.ZipFile(epub) as z:
+        opf = next((n for n in z.namelist() if n.endswith(".opf")), None)
+        text = z.read(opf).decode("utf-8", "replace") if opf else ""
+    return 'properties="cover-image"' in text or re.search(r'<meta[^>]+name="cover"', text) is not None
+
+
+def convert(epub: Path, fmt: dict, tmp: Path, cover: Path | None = None) -> Path:
+    """Convert a checked EPUB to another format with Calibre, and check the result.
+    `cover`, if given, is used as the book's cover instead of the EPUB's own."""
     exe = shutil.which("ebook-convert")
     if not exe:
         raise BuildError(f"Calibre's ebook-convert is needed to make {fmt['id'].upper()} "
                          "(install Calibre, or disable the format in docs/_data/ebook_formats.yml)")
     out = tmp / f"out.{fmt['id']}"
     options = [str(o) for o in fmt.get("convert_options") or []]
+    if cover is not None:
+        options += ["--cover", str(cover)]
     env = dict(os.environ, QT_QPA_PLATFORM="offscreen")
     result = subprocess.run([exe, str(epub), str(out), *options], capture_output=True, text=True, env=env)
     if result.returncode or not out.is_file():
         tail = "\n      ".join((result.stderr or result.stdout).strip().splitlines()[-8:])
         raise BuildError(f"ebook-convert to {fmt['id']} failed (exit {result.returncode}):\n      {tail}")
     data = out.read_bytes()
-    if fmt["id"] in ("mobi", "azw3", "azw") and data[60:68] != b"BOOKMOBI":
-        raise BuildError(f"the {fmt['id']} file is not a valid Mobipocket/KF8 book")
+    if fmt["id"] in ("mobi", "azw3", "azw"):
+        if data[60:68] != b"BOOKMOBI":
+            raise BuildError(f"the {fmt['id']} file is not a valid Mobipocket/KF8 book")
+        # Kindles show the embedded cover of a downloaded or sideloaded book
+        # only if it is marked as a personal document. A book marked as an
+        # Amazon ebook (cdetype EBOK, record 501) gets a blank cover instead,
+        # because the Kindle tries to fetch the cover from Amazon by ASIN.
+        # Calibre leaves record 501 out (= personal document) with
+        # --share-not-sync, which convert_options in ebook_formats.yml sets.
+        for exth in mobi_exth(data):
+            if 201 not in exth:
+                raise BuildError(f"the {fmt['id']} file has no cover")
+            if b"EBOK" in exth.get(501, []):
+                raise BuildError(f"the {fmt['id']} file is marked as an Amazon ebook (EBOK), so Kindles "
+                                 "won't show its cover; add --share-not-sync to its convert_options")
 
     # Read it back into an EPUB to check it opens and has no background colour behind the text.
     back = tmp / f"check-{fmt['id']}.epub"
@@ -508,7 +560,7 @@ def build(post: Path, require_epubcheck: bool, formats: list[dict]) -> list[Path
 
         # 6. The other formats, converted from the checked EPUB.
         books = [(out, epub)] if epub_enabled(formats) else []
-        books += [(convert(out, fmt, tmp), epub.with_suffix("." + fmt["id"])) for fmt in converted_formats(formats)]
+        books += [(convert(out, fmt, tmp, cover), epub.with_suffix("." + fmt["id"])) for fmt in converted_formats(formats)]
 
         # All good: install everything.
         epub.parent.mkdir(parents=True, exist_ok=True)
@@ -530,7 +582,8 @@ def build(post: Path, require_epubcheck: bool, formats: list[dict]) -> list[Path
 def build_formats_only(post: Path, formats: list[dict]) -> list[Path]:
     """Convert a post's existing EPUB into the other enabled formats, leaving
     the EPUB and the post untouched. For back-filling a newly enabled format."""
-    fm = read_fm(split_post(post.read_text(encoding="utf-8"))[0])
+    fm_text, body = split_post(post.read_text(encoding="utf-8"))
+    fm = read_fm(fm_text)
     epub_rel = str(fm.get("epub_download") or "").strip()
     if not epub_rel.endswith(".epub"):
         raise BuildError("no epub_download in the front matter; build it in full first")
@@ -541,7 +594,12 @@ def build_formats_only(post: Path, formats: list[dict]) -> list[Path]:
     written: list[Path] = []
     with tempfile.TemporaryDirectory() as tmp_name:
         tmp = Path(tmp_name)
-        books = [(convert(epub, fmt, tmp), epub.with_suffix("." + fmt["id"])) for fmt in converted_formats(formats)]
+        # The essay's cover file if it has one, else the EPUB's own cover; some
+        # old EPUBs have none, so make one (used for the conversion only).
+        cover = next((c for c in cover_paths(epub) if c.is_file()), None)
+        if cover is None and not epub_has_cover(epub):
+            cover = make_cover(fm, body, epub, tmp)[0]
+        books = [(convert(epub, fmt, tmp, cover), epub.with_suffix("." + fmt["id"])) for fmt in converted_formats(formats)]
         for src, dest in books:
             shutil.copyfile(src, dest)
             written.append(dest)

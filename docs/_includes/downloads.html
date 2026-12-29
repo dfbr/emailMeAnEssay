@@ -1,15 +1,21 @@
 {%- comment -%}
-  Download links for one essay, one per format enabled in
-  _data/ebook_formats.yml, in the order listed there. A link appears only if
+  Download buttons for one essay, one per format enabled in
+  _data/ebook_formats.yml, in the order listed there. A button appears only if
   that file is actually in the site, so a format that hasn't been built yet
-  for an essay simply has no link.
+  for an essay simply has no button. If no file exists at all, nothing is output.
 
   All formats share the post's epub_download path, with ".epub" swapped for
   the format's extension.
 
+  Output: <span class="downloads"><span class="downloads-label">Download</span>
+  <a class="chip">EPUB</a> <a class="chip">AZW3 <small>Kindle</small></a> ...</span>
+  Styled in assets/css/site.css. Spacing there uses margins, not flex/grid
+  gap, so it also works in old browsers such as the Kindle's.
+
   Usage: {% include downloads.html post=post %}   (or post=page)
 {%- endcomment -%}
 {%- assign dl_post = include.post -%}
+{%- assign dl_links = "" -%}
 {%- if dl_post.epub_download and dl_post.epub_download != blank -%}
   {%- assign dl_base = dl_post.epub_download | strip -%}
   {%- assign dl_cut = dl_base.size | minus: 5 -%}
@@ -18,8 +24,12 @@
     {%- if format.enabled == false -%}{%- continue -%}{%- endif -%}
     {%- capture dl_url -%}{{ dl_stem }}.{{ format.id }}{%- endcapture -%}
     {%- assign dl_file = site.static_files | where: "path", dl_url | first -%}
-    {%- if dl_file %}
-        <a href="{{ dl_url | relative_url }}" title="{{ format.description | escape }}" download>Download {{ format.label }}</a>
+    {%- if dl_file -%}
+      {%- capture dl_link -%}<a class="chip" href="{{ dl_url | relative_url }}" title="{{ format.description | escape }}" download>{{ format.label }}{% if format.hint %} <small>{{ format.hint }}</small>{% endif %}</a>{%- endcapture -%}
+      {%- assign dl_links = dl_links | append: " " | append: dl_link -%}
     {%- endif -%}
   {%- endfor -%}
+{%- endif -%}
+{%- if dl_links != "" -%}
+<span class="downloads"><span class="downloads-label">Download</span>{{ dl_links }}</span>
 {%- endif -%}

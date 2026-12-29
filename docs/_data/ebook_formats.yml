@@ -2,8 +2,12 @@
 #
 # Read by both:
 #   - .github/scripts/build_epub.py (the builder): builds every enabled format;
-#   - the site (docs/_includes/downloads.html): shows a download link for each
-#     enabled format whose file exists, in the order listed here.
+#   - the site (docs/_includes/downloads.html): shows a download button for
+#     each enabled format whose file exists, in the order listed here.
+#
+# Per format: id (= file extension), enabled, label (button text), hint
+# (optional small text after the label), description (tooltip) and
+# convert_options (passed to Calibre's ebook-convert; not used for epub).
 #
 # To stop offering a format, set `enabled: false` and push. Its links vanish
 # at the next site build; existing files are left in place (delete them by
@@ -29,15 +33,20 @@ formats:
 
   - id: azw3
     enabled: true
-    label: AZW3 (Kindle)
+    label: AZW3
+    hint: Kindle
     description: "Kindle's modern format (KF8). Copy to a Kindle by USB, or try downloading it in the Kindle's browser."
-    # Extra options passed to Calibre's ebook-convert.
-    convert_options: ["--output-profile", "kindle_pw3"]
+    # Extra options passed to Calibre's ebook-convert. Keep --share-not-sync:
+    # it marks the book as a personal document, without which Kindles show a
+    # blank cover for downloaded or sideloaded books (the builder checks).
+    convert_options: ["--output-profile", "kindle_pw3", "--share-not-sync"]
 
   - id: mobi
     enabled: true
-    label: MOBI (Kindle)
+    label: MOBI
+    hint: Kindle
     description: "Older Kindle format. Downloads and opens directly in the Kindle's Experimental Browser, and works on every Kindle."
     # "both" makes a dual file: plain KF7 for old Kindles plus a KF8 copy that
     # newer Kindles use, so the formatting is as good as the AZW3.
-    convert_options: ["--output-profile", "kindle_pw3", "--mobi-file-type", "both"]
+    # --share-not-sync: see azw3 above.
+    convert_options: ["--output-profile", "kindle_pw3", "--mobi-file-type", "both", "--share-not-sync"]

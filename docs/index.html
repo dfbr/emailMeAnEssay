@@ -21,7 +21,7 @@ title: Essay Library
     <p class="meta">{{ post.generated_at | default: post.date | date: "%Y-%m-%d" }}{% if post.word_count %} • {{ post.word_count }} words{% endif %}</p>
     <p>{{ post.preview_text | default: post.excerpt }}</p>
     <p class="actions">
-      <a href="{{ post.url | relative_url }}">Read online</a>
+      <a class="read-online" href="{{ post.url | relative_url }}">Read online</a>
       {% include downloads.html post=post %}
     </p>
   </li>

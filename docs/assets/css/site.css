@@ -71,13 +71,60 @@ body {
   color: var(--muted);
   font-size: 0.95rem;
 }
+/* Read online + download buttons. Spacing uses margins rather than flex/grid
+   gap so it holds up in old browsers (the Kindle's included). */
 .actions {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
+  margin: 0.75rem 0 0;
+  line-height: 1.2;
 }
-.actions a {
+.read-online,
+.downloads {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 1.25rem 0.5rem 0;
+}
+.read-online {
+  padding: 0.4rem 0.95rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--surface);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.downloads-label {
+  display: inline-block;
+  margin-right: 0.45rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.chip {
+  display: inline-block;
+  margin: 0.15rem 0.4rem 0.15rem 0;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
   color: var(--accent);
+  text-decoration: none;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+.chip small {
+  margin-left: 0.2rem;
+  color: var(--muted);
+  font-size: 0.75em;
+}
+.read-online:hover,
+.read-online:focus,
+.chip:hover,
+.chip:focus {
+  background: #0a5148;
+  border-color: #0a5148;
+  color: var(--surface);
+}
+.chip:hover small,
+.chip:focus small {
+  color: inherit;
 }
 .essay {
   max-width: 900px;
