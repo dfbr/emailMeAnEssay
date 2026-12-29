@@ -46,5 +46,12 @@ shows a download link for each enabled format whose file exists.
 - `--formats-only` (or the Action's `formats-only` mode) converts existing
   EPUBs into the enabled formats without rebuilding them; pushing a change to
   the YAML does this for every essay.
+- Kindle formats must keep `--share-not-sync` in their `convert_options`.
+  It marks the book as a personal document; without it (cdetype EBOK)
+  Kindles show a blank cover for downloaded or sideloaded books. The builder
+  refuses a MOBI/AZW3 that is marked EBOK or has no cover.
+- The site's download buttons are styled in `docs/assets/css/site.css`
+  (`.actions`, `.read-online`, `.downloads`, `.chip`). Space them with
+  margins, not flex/grid `gap`, which old browsers (the Kindle's) ignore.
 - Emailing to a Kindle (Send to Kindle) uses the EPUB; Amazon no longer
   accepts MOBI by email.

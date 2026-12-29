@@ -162,6 +162,19 @@ How it works:
   `convert_options` in the YAML. Each converted file is checked: it must be a
   valid Mobipocket/KF8 book that Calibre can read back, with no background
   colour behind the text.
+- **Covers on Kindles:** a Kindle shows the embedded cover of a downloaded
+  or sideloaded book only if the book is marked as a personal document. If
+  it is marked as an Amazon ebook (cdetype `EBOK`), the Kindle tries to
+  fetch the cover from Amazon and shows a blank one instead. Calibre marks
+  its output `EBOK` unless given `--share-not-sync`, so both Kindle formats
+  have that in their `convert_options`, and the builder refuses a file that
+  is marked `EBOK` or has no cover. (The option's name is Calibre's; its
+  side effect is that the Kindle won't sync the reading position of these
+  files to other devices.)
+- The converted files use the essay's cover file if it has one, otherwise
+  the EPUB's own cover. A few old EPUBs have no cover; for those,
+  `--formats-only` generates one for the conversion (without changing the
+  EPUB).
 - All formats share one path, the post's `epub_download` with the
   extension swapped. There are no per-format front matter fields.
 
