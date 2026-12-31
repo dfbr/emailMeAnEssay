@@ -1,0 +1,141 @@
+{
+  "causeway2": {
+    "title": "The Grand Causeway, Giant's Causeway",
+    "author": "",
+    "licence": "Public domain",
+    "source": "Library of Congress",
+    "page": "http://www.loc.gov/item/2025714270/",
+    "file": "causeway2.jpg",
+    "credit": "The Grand Causeway, Giant's Causeway (c. 1900). Library of Congress, public domain."
+  },
+  "kells": {
+    "title": "KellsFol032vChristEnthroned.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:KellsFol032vChristEnthroned.jpg",
+    "file": "kells.jpg",
+    "credit": "Book of Kells, folio 32v (c. 800), Trinity College Dublin. Public domain, via Wikimedia Commons."
+  },
+  "derricke": {
+    "title": "The Image of Irelande - plate03.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Image_of_Irelande_-_plate03.jpg",
+    "file": "derricke.jpg",
+    "credit": "John Derricke, The Image of Irelande (1581). Public domain, via Wikimedia Commons."
+  },
+  "cromwell": {
+    "title": "Oliver Cromwell by Samuel Cooper.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Oliver_Cromwell_by_Samuel_Cooper.jpg",
+    "file": "cromwell.jpg",
+    "credit": "Portrait of Oliver Cromwell after Samuel Cooper (1656), National Portrait Gallery, London. Public domain, via Wikimedia Commons."
+  },
+  "boyne": {
+    "title": "BattleOfBoyne.png",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:BattleOfBoyne.png",
+    "file": "boyne.jpg",
+    "credit": "Jan Wyck, The Battle of the Boyne (c. 1693), National Gallery of Ireland, Dublin. Public domain, via Wikimedia Commons."
+  },
+  "tone": {
+    "title": "Wolfe Tone.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Wolfe_Tone.jpg",
+    "file": "tone.jpg",
+    "credit": "Theobald Wolfe Tone (late 18th century). Public domain, via Wikimedia Commons."
+  },
+  "oconnell": {
+    "title": "Daniel O'Connell.png",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Daniel_O'Connell.png",
+    "file": "oconnell.jpg",
+    "credit": "Bernard Mulrenin, Daniel O'Connell (1836), National Portrait Gallery, London. Public domain, via Wikimedia Commons."
+  },
+  "famine": {
+    "title": "Skibbereen by James Mahony, 1847.JPG",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Skibbereen_by_James_Mahony,_1847.JPG",
+    "file": "famine.jpg",
+    "credit": "James Mahony, Boy and Girl at Cahera (1847), Illustrated London News. Public domain, via Wikimedia Commons."
+  },
+  "bridget": {
+    "title": "Irish potato famine Bridget O'Donnel.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Irish_potato_famine_Bridget_O'Donnel.jpg",
+    "file": "bridget.jpg",
+    "credit": "Bridget O'Donnel and Children, Illustrated London News (22 December 1849). Public domain, via Wikimedia Commons."
+  },
+  "queenstown": {
+    "title": "Emigrants leaving Queenstown [Ireland] for New York",
+    "author": "",
+    "licence": "Public domain",
+    "source": "Library of Congress",
+    "page": "http://www.loc.gov/item/2004678776/",
+    "file": "queenstown.jpg",
+    "credit": "Emigrants Leaving Queenstown for New York, Harper's Weekly (1874). Library of Congress, public domain."
+  },
+  "landleague": {
+    "title": "Charles Stuart Parnell, M.P. president of the Irish Land League - addressing a meeting",
+    "author": "currier & ives",
+    "licence": "Public domain",
+    "source": "Library of Congress",
+    "page": "http://www.loc.gov/item/90715893/",
+    "file": "landleague.jpg",
+    "credit": "Currier & Ives, Charles Stuart Parnell, M.P., President of the Irish Land League (1881). Library of Congress, public domain."
+  },
+  "yeats": {
+    "title": "Yeats Boughton.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Yeats_Boughton.jpg",
+    "file": "yeats.jpg",
+    "credit": "Alice Boughton, William Butler Yeats (c. 1903). Public domain, via Wikimedia Commons."
+  },
+  "proclamation": {
+    "title": "Easter Proclamation of 1916.png",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Easter_Proclamation_of_1916.png",
+    "file": "proclamation.jpg",
+    "credit": "Proclamation of the Irish Republic (1916). Public domain, via Wikimedia Commons."
+  },
+  "gpo": {
+    "title": "Sackville Street (Dublin) after the 1916 Easter Rising.JPG",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Sackville_Street_(Dublin)_after_the_1916_Easter_Rising.JPG",
+    "file": "gpo.jpg",
+    "credit": "Sackville Street, Dublin, after the Easter Rising (1916). Public domain, via Wikimedia Commons."
+  },
+  "collins": {
+    "title": "Michael Collins 1921.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Michael_Collins_1921.jpg",
+    "file": "collins.jpg",
+    "credit": "Agence Meurisse, Michael Collins (1921). Bibliothèque nationale de France, public domain, via Wikimedia Commons."
+  },
+  "fourcourts": {
+    "title": "Four Courts Conflagration.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Four_Courts_Conflagration.jpg",
+    "file": "fourcourts.jpg",
+    "credit": "Four Courts Conflagration (1922). National Library of Ireland on The Commons, no known copyright restrictions, via Wikimedia Commons."
+  },
+  "devalera": {
+    "title": "Eamon de Valera c 1922-30.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Eamon_de_Valera_c_1922-30.jpg",
+    "file": "devalera.jpg",
+    "credit": "National Photo Company, Éamon de Valera (1920s). Library of Congress, public domain, via Wikimedia Commons."
+  }
+}

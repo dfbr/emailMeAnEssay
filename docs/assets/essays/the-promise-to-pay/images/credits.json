@@ -1,0 +1,110 @@
+{
+  "lender": {
+    "title": "Quentin Massys 001.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Quentin_Massys_001.jpg",
+    "file": "lender.jpg",
+    "credit": "Quentin Massys, The Moneylender and his Wife (1514), Louvre, Paris. Public domain, via Wikimedia Commons."
+  },
+  "owl": {
+    "title": "Tetradrachm: Head of Athena (obverse); Owl (reverse)",
+    "author": "",
+    "licence": "CC0",
+    "source": "CC0, The Cleveland Museum of Art",
+    "page": "https://clevelandart.org/art/1941.296",
+    "file": "owl.jpg",
+    "credit": "Tetradrachm, Athens (5th century BC). The Cleveland Museum of Art, CC0 public domain."
+  },
+  "yuan": {
+    "title": "Chinese Money 17 - Yuan Paper Currency Printing Block.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Chinese_Money_17_-_Yuan_Paper_Currency_Printing_Block.jpg",
+    "file": "yuan.jpg",
+    "credit": "Printing block for Yuan dynasty paper currency. Photograph by Gary Todd, CC0 public domain, via Wikimedia Commons."
+  },
+  "kublai": {
+    "title": "YuanEmperorAlbumKhubilaiPortrait.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumKhubilaiPortrait.jpg",
+    "file": "kublai.jpg",
+    "credit": "Portrait of Kublai Khan from an album of Yuan emperors (13th century), National Palace Museum, Taipei. Public domain, via Wikimedia Commons."
+  },
+  "tulip": {
+    "title": "Jan Brueghel the Younger, Satire on Tulip Mania, c. 1640.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Jan_Brueghel_the_Younger,_Satire_on_Tulip_Mania,_c._1640.jpg",
+    "file": "tulip.jpg",
+    "credit": "Jan Brueghel the Younger, Satire on Tulip Mania (c. 1640), Frans Hals Museum, Haarlem. Public domain, via Wikimedia Commons."
+  },
+  "law": {
+    "title": "John Law-Casimir Balthazar mg 8450.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:John_Law-Casimir_Balthazar_mg_8450.jpg",
+    "file": "law.jpg",
+    "credit": "Casimir Balthazar, after an 18th-century portrait, John Law (1843). Public domain, via Wikimedia Commons."
+  },
+  "southsea": {
+    "title": "William Hogarth - The South Sea Scheme.png",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:William_Hogarth_-_The_South_Sea_Scheme.png",
+    "file": "southsea.jpg",
+    "credit": "William Hogarth, The South Sea Scheme (1721). Public domain, via Wikimedia Commons."
+  },
+  "johnbull": {
+    "title": "Bank-notes, paper-money, French-alarmist, O, The devil, the devil!--Ah! Poor John-Bull!!",
+    "author": "gillray, james",
+    "licence": "Public domain",
+    "source": "Library of Congress",
+    "page": "http://www.loc.gov/item/2007676674/",
+    "file": "johnbull.jpg",
+    "credit": "James Gillray, Bank-notes, paper-money, French-alarmists (1797). Library of Congress, public domain."
+  },
+  "forty9er": {
+    "title": "The independent gold hunter on his way to California: I neither borrow nor lend",
+    "author": "n. currier (firm)",
+    "licence": "Public domain",
+    "source": "Library of Congress",
+    "page": "http://www.loc.gov/item/2002699704/",
+    "file": "forty9er.jpg",
+    "credit": "N. Currier, The Independent Gold Hunter on His Way to California (c. 1849). Library of Congress, public domain."
+  },
+  "bryan": {
+    "title": "The Sacrilegious Candidate. No man who drags into the dust the most sacred symbols of the Christian world is fit to be president of the United States",
+    "author": "",
+    "licence": "Public domain",
+    "source": "Library of Congress",
+    "page": "http://www.loc.gov/item/2005679770/",
+    "file": "bryan.jpg",
+    "credit": "Cover of Judge (1896). Library of Congress, public domain."
+  },
+  "trillion": {
+    "title": "Zimbabwe $100 trillion 2009 Obverse.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Zimbabwe_$100_trillion_2009_Obverse.jpg",
+    "file": "trillion.jpg",
+    "credit": "Reserve Bank of Zimbabwe, 100 trillion dollar note (2009). Public domain, via Wikimedia Commons."
+  },
+  "run": {
+    "title": "American union bank.gif",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:American_union_bank.gif",
+    "file": "run.jpg",
+    "credit": "Crowd outside the American Union Bank, New York (early 1930s). United States government, public domain, via Wikimedia Commons."
+  },
+  "bretton": {
+    "title": "WhiteandKeynes.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:WhiteandKeynes.jpg",
+    "file": "bretton.jpg",
+    "credit": "Harry Dexter White and John Maynard Keynes (1946). International Monetary Fund, public domain, via Wikimedia Commons."
+  }
+}

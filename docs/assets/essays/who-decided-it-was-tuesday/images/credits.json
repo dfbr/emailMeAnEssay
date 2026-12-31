@@ -1,0 +1,94 @@
+{
+  "hogarth": {
+    "title": "William Hogarth 028.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:William_Hogarth_028.jpg",
+    "file": "hogarth.jpg",
+    "credit": "William Hogarth, An Election Entertainment (c. 1755), Sir John Soane's Museum, London. Public domain, via Wikimedia Commons."
+  },
+  "treshriches": {
+    "title": "Les Très Riches Heures du duc de Berry février.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Les_Très_Riches_Heures_du_duc_de_Berry_février.jpg",
+    "file": "treshriches.jpg",
+    "credit": "The Limbourg brothers, Les Très Riches Heures du duc de Berry, February (c. 1412 to 1416), Musée Condé, Chantilly. Public domain, via Wikimedia Commons."
+  },
+  "plimpton": {
+    "title": "Plimpton 322.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Plimpton_322.jpg",
+    "file": "plimpton.jpg",
+    "credit": "Plimpton 322 (c. 1800 BC), Columbia University, New York. Public domain, via Wikimedia Commons."
+  },
+  "caesar": {
+    "title": "Bust of Julius Caesar from History of the World (1902).png",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Bust_of_Julius_Caesar_from_History_of_the_World_(1902).png",
+    "file": "caesar.jpg",
+    "credit": "Bust of Julius Caesar, from History of the World (1902). Public domain, via Wikimedia Commons."
+  },
+  "gregory": {
+    "title": "Gregory XIII.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Gregory_XIII.jpg",
+    "file": "gregory.jpg",
+    "credit": "Lavinia Fontana, Pope Gregory XIII (16th century). Public domain, via Wikimedia Commons."
+  },
+  "diptych": {
+    "title": "Portable Diptych with Compass, Sundial, and Perpetual Calendar",
+    "author": "Charles Bloud",
+    "licence": "CC0",
+    "source": "CC0, Art Institute of Chicago",
+    "page": "https://www.artic.edu/artworks/8346",
+    "file": "diptych.jpg",
+    "credit": "Charles Bloud, Portable Diptych with Compass, Sundial, and Perpetual Calendar (1660 to 1680). The Art Institute of Chicago, CC0 public domain."
+  },
+  "peacock": {
+    "title": "Peacock-shaped Hand Washing Device: Illustration from The Book of Knowledge of Ingenious Mechanical Devices (Automata) of Ibn al-Razza al-Jazari (recto)",
+    "author": "",
+    "licence": "CC0",
+    "source": "CC0, The Cleveland Museum of Art",
+    "page": "https://clevelandart.org/art/1945.383.a",
+    "file": "peacock.jpg",
+    "credit": "Peacock-shaped Hand Washing Device (1315), from The Book of Knowledge of Ingenious Mechanical Devices by al-Jazari. The Cleveland Museum of Art, CC0 public domain."
+  },
+  "utamaro": {
+    "title": "Hour of the Sheep [2 pm] (hitsuji no koku), from the series “Sundial of Young Women\" (\"Musume hi-dokei\")",
+    "author": "Kitagawa Utamaro",
+    "licence": "CC0",
+    "source": "CC0, Art Institute of Chicago",
+    "page": "https://www.artic.edu/artworks/88576",
+    "file": "utamaro.jpg",
+    "credit": "Kitagawa Utamaro, Hour of the Sheep, from the series Sundial of Young Women (c. 1794). The Art Institute of Chicago, CC0 public domain."
+  },
+  "franklin": {
+    "title": "Benjamin Franklin 1767.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Benjamin_Franklin_1767.jpg",
+    "file": "franklin.jpg",
+    "credit": "David Martin, Benjamin Franklin (1767), The White House, Washington. Public domain, via Wikimedia Commons."
+  },
+  "dst1": {
+    "title": "Victory! Congress passes daylight saving bill",
+    "author": "united cigar stores company",
+    "licence": "Public domain",
+    "source": "Library of Congress",
+    "page": "http://www.loc.gov/item/2002722591/",
+    "file": "dst1.jpg",
+    "credit": "United Cigar Stores Company, Victory! Congress Passes Daylight Saving Bill (1918). Library of Congress, public domain."
+  },
+  "atomic": {
+    "title": "Atomic Clock-Louis Essen.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Atomic_Clock-Louis_Essen.jpg",
+    "file": "atomic.jpg",
+    "credit": "National Physical Laboratory, United Kingdom (1955). Public domain, via Wikimedia Commons."
+  }
+}

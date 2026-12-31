@@ -1,0 +1,352 @@
+{
+  "lascaux": {
+    "title": "Lascaux painting.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Lascaux_painting.jpg",
+    "file": "lascaux.jpg",
+    "credit": "Lascaux cave paintings, Dordogne, France. Public domain, via Wikimedia Commons."
+  },
+  "nebamun": {
+    "title": "TombofNebamun-2.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:TombofNebamun-2.jpg",
+    "file": "nebamun.jpg",
+    "credit": "Nebamun Hunting in the Marshes (c. 1350 BC), British Museum, London. Public domain, via Wikimedia Commons."
+  },
+  "egypt": {
+    "title": "Maler der Grabkammer der Nefertari 004.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Maler_der_Grabkammer_der_Nefertari_004.jpg",
+    "file": "egypt.jpg",
+    "credit": "Tomb of Nefertari (c. 1255 BC), Luxor. Public domain, via Wikimedia Commons (Yorck Project)."
+  },
+  "athlete": {
+    "title": "Statue of an Athlete",
+    "author": "",
+    "licence": "CC0",
+    "source": "CC0, The Cleveland Museum of Art",
+    "page": "https://clevelandart.org/art/1924.1046",
+    "file": "athlete.jpg",
+    "credit": "Statue of an Athlete (1 to 100 AD). The Cleveland Museum of Art, CC0 public domain."
+  },
+  "theodora": {
+    "title": "Meister von San Vitale in Ravenna 008.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Meister_von_San_Vitale_in_Ravenna_008.jpg",
+    "file": "theodora.jpg",
+    "credit": "Detail of the mosaic of Theodora and her court (c. 547), San Vitale, Ravenna. Public domain, via Wikimedia Commons (Yorck Project)."
+  },
+  "icon": {
+    "title": "Icon of the Virgin and Child",
+    "author": "",
+    "licence": "CC0",
+    "source": "CC0, The Cleveland Museum of Art",
+    "page": "https://clevelandart.org/art/1967.144",
+    "file": "icon.jpg",
+    "credit": "Icon of the Virgin and Child (500s), Egypt. The Cleveland Museum of Art, CC0 public domain."
+  },
+  "kells": {
+    "title": "KellsFol034rChiRhoMonogram.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:KellsFol034rChiRhoMonogram.jpg",
+    "file": "kells.jpg",
+    "credit": "Book of Kells, folio 34r (c. 800), Trinity College Dublin. Public domain, via Wikimedia Commons."
+  },
+  "giotto": {
+    "title": "Giotto - Scrovegni - -36- - Lamentation (The Mourning of Christ) adj.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Giotto_-_Scrovegni_-_-36-_-_Lamentation_(The_Mourning_of_Christ)_adj.jpg",
+    "file": "giotto.jpg",
+    "credit": "Giotto di Bondone, Lamentation (c. 1305), Scrovegni Chapel, Padua. Public domain, via Wikimedia Commons."
+  },
+  "masaccio": {
+    "title": "Masaccio 003.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Masaccio_003.jpg",
+    "file": "masaccio.jpg",
+    "credit": "Masaccio, The Holy Trinity (c. 1427), Santa Maria Novella, Florence. Public domain, via Wikimedia Commons (Yorck Project)."
+  },
+  "lastsupper": {
+    "title": "Leonardo da Vinci (1452-1519) - The Last Supper (1495-1498).jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_(1452-1519)_-_The_Last_Supper_(1495-1498).jpg",
+    "file": "lastsupper.jpg",
+    "credit": "Leonardo da Vinci, The Last Supper (1495 to 1498), Santa Maria delle Grazie, Milan. Public domain, via Wikimedia Commons."
+  },
+  "arnolfini": {
+    "title": "Van Eyck - Arnolfini Portrait.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Van_Eyck_-_Arnolfini_Portrait.jpg",
+    "file": "arnolfini.jpg",
+    "credit": "Jan van Eyck, The Arnolfini Portrait (1434), National Gallery, London. Public domain, via Wikimedia Commons."
+  },
+  "botticelli": {
+    "title": "Sandro Botticelli - La nascita di Venere - Google Art Project - edited.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
+    "file": "botticelli.jpg",
+    "credit": "Sandro Botticelli, The Birth of Venus (c. 1485), Uffizi, Florence. Public domain, via Wikimedia Commons."
+  },
+  "mona": {
+    "title": "Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+    "file": "mona.jpg",
+    "credit": "Leonardo da Vinci, Mona Lisa (c. 1503 to 1519), Musée du Louvre, Paris. Public domain, via Wikimedia Commons."
+  },
+  "athens": {
+    "title": "\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:\"The_School_of_Athens\"_by_Raffaello_Sanzio_da_Urbino.jpg",
+    "file": "athens.jpg",
+    "credit": "Raphael, The School of Athens (1509 to 1511), Vatican Museums. Public domain, via Wikimedia Commons."
+  },
+  "ambassadors": {
+    "title": "Hans Holbein the Younger - The Ambassadors - Google Art Project.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg",
+    "file": "ambassadors.jpg",
+    "credit": "Hans Holbein the Younger, The Ambassadors (1533), National Gallery, London. Public domain, via Wikimedia Commons."
+  },
+  "bruegel": {
+    "title": "Pieter Bruegel the Elder - Hunters in the Snow (Winter) - Google Art Project.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_(Winter)_-_Google_Art_Project.jpg",
+    "file": "bruegel.jpg",
+    "credit": "Pieter Bruegel the Elder, Hunters in the Snow (1565), Kunsthistorisches Museum, Vienna. Public domain, via Wikimedia Commons."
+  },
+  "matthew": {
+    "title": "The Calling of Saint Matthew-Caravaggo (1599-1600).jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Calling_of_Saint_Matthew-Caravaggo_(1599-1600).jpg",
+    "file": "matthew.jpg",
+    "credit": "Caravaggio, The Calling of Saint Matthew (1599 to 1600), San Luigi dei Francesi, Rome. Public domain, via Wikimedia Commons."
+  },
+  "judith": {
+    "title": "Artemisia Gentileschi - Judith Beheading Holofernes - WGA8563.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Artemisia_Gentileschi_-_Judith_Beheading_Holofernes_-_WGA8563.jpg",
+    "file": "judith.jpg",
+    "credit": "Artemisia Gentileschi, Judith Beheading Holofernes (c. 1612 to 1613), Museo di Capodimonte, Naples. Public domain, via Wikimedia Commons."
+  },
+  "meninas": {
+    "title": "Las Meninas, by Diego Velázquez, from Prado in Google Earth.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Las_Meninas,_by_Diego_Velázquez,_from_Prado_in_Google_Earth.jpg",
+    "file": "meninas.jpg",
+    "credit": "Diego Velázquez, Las Meninas (1656), Museo del Prado, Madrid. Public domain, via Wikimedia Commons."
+  },
+  "vermeer": {
+    "title": "Johannes Vermeer - Het melkmeisje - Google Art Project.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg",
+    "file": "vermeer.jpg",
+    "credit": "Johannes Vermeer, The Milkmaid (c. 1660), Rijksmuseum, Amsterdam. Public domain, via Wikimedia Commons."
+  },
+  "rembrandt": {
+    "title": "Rembrandt van Rijn - Self-Portrait - Google Art Project.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg",
+    "file": "rembrandt.jpg",
+    "credit": "Rembrandt van Rijn, Self-Portrait (1659), National Gallery of Art, Washington. Public domain, via Wikimedia Commons."
+  },
+  "fanguan": {
+    "title": "Fan Kuan - Travelers Among Mountains and Streams - Google Art Project.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Fan_Kuan_-_Travelers_Among_Mountains_and_Streams_-_Google_Art_Project.jpg",
+    "file": "fanguan.jpg",
+    "credit": "Fan Kuan, Travellers Among Mountains and Streams (c. 1000), National Palace Museum, Taipei. Public domain, via Wikimedia Commons."
+  },
+  "persian": {
+    "title": "Rustam's seventh course: He kills the White Div, folio 124 from a Shah-nama (Book of Kings) of Firdausi (Persian, about 934–1020)",
+    "author": "Abd al-Vahhab (Persian, active about 1516)",
+    "licence": "CC0",
+    "source": "CC0, The Cleveland Museum of Art",
+    "page": "https://clevelandart.org/art/1988.96.a",
+    "file": "persian.jpg",
+    "credit": "Abd al-Vahhab, Rustam's Seventh Course: He Kills the White Div, from a Shahnama (1522 to 1537). The Cleveland Museum of Art, CC0 public domain."
+  },
+  "nataraja": {
+    "title": "Nataraja, Shiva as the Lord of Dance",
+    "author": "",
+    "licence": "CC0",
+    "source": "CC0, The Cleveland Museum of Art",
+    "page": "https://clevelandart.org/art/1930.331",
+    "file": "nataraja.jpg",
+    "credit": "Nataraja, Shiva as the Lord of Dance (1000s). The Cleveland Museum of Art, CC0 public domain."
+  },
+  "benin": {
+    "title": "Ancestral Commemorative Head (uhunmwun-elao)",
+    "author": "",
+    "licence": "CC0",
+    "source": "CC0, The Cleveland Museum of Art",
+    "page": "https://clevelandart.org/art/1938.6",
+    "file": "benin.jpg",
+    "credit": "Ancestral Commemorative Head (uhunmwun-elao), Edo, Benin Kingdom. The Cleveland Museum of Art, CC0 public domain."
+  },
+  "fang": {
+    "title": "Head",
+    "author": "Fang",
+    "licence": "CC0",
+    "source": "CC0, Art Institute of Chicago",
+    "page": "https://www.artic.edu/artworks/187528",
+    "file": "fang.jpg",
+    "credit": "Head, Fang, Gabon (mid to late 19th century). The Art Institute of Chicago, CC0 public domain."
+  },
+  "wave": {
+    "title": "Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wave, from the series \"Thirty-Six Views of Mount Fuji (Fugaku sanjūrokkei)\"",
+    "author": "Katsushika Hokusai",
+    "licence": "CC0",
+    "source": "CC0, Art Institute of Chicago",
+    "page": "https://www.artic.edu/artworks/24645",
+    "file": "wave.jpg",
+    "credit": "Katsushika Hokusai, Under the Wave off Kanagawa (1830 to 1833). The Art Institute of Chicago, CC0 public domain."
+  },
+  "goya": {
+    "title": "El Tres de Mayo, by Francisco de Goya, from Prado thin black margin.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:El_Tres_de_Mayo,_by_Francisco_de_Goya,_from_Prado_thin_black_margin.jpg",
+    "file": "goya.jpg",
+    "credit": "Francisco de Goya, The Third of May 1808 (1814), Museo del Prado, Madrid. Public domain, via Wikimedia Commons."
+  },
+  "friedrich": {
+    "title": "Caspar David Friedrich - Wanderer above the sea of fog.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg",
+    "file": "friedrich.jpg",
+    "credit": "Caspar David Friedrich, Wanderer above the Sea of Fog (c. 1817), Hamburger Kunsthalle. Public domain, via Wikimedia Commons."
+  },
+  "turner": {
+    "title": "The Burning of the Houses of Lords and Commons, 16 October 1834",
+    "author": "Joseph Mallord William Turner (British, 1775–1851)",
+    "licence": "CC0",
+    "source": "CC0, The Cleveland Museum of Art",
+    "page": "https://clevelandart.org/art/1942.647",
+    "file": "turner.jpg",
+    "credit": "J.M.W. Turner, The Burning of the Houses of Lords and Commons, 16 October 1834 (1835). The Cleveland Museum of Art, CC0 public domain."
+  },
+  "olympia": {
+    "title": "Edouard Manet - Olympia - Google Art Project 3.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Edouard_Manet_-_Olympia_-_Google_Art_Project_3.jpg",
+    "file": "olympia.jpg",
+    "credit": "Édouard Manet, Olympia (1863), Musée d'Orsay, Paris. Public domain, via Wikimedia Commons."
+  },
+  "sunrise": {
+    "title": "Monet - Impression, Sunrise.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Monet_-_Impression,_Sunrise.jpg",
+    "file": "sunrise.jpg",
+    "credit": "Claude Monet, Impression, Sunrise (1872), Musée Marmottan Monet, Paris. Public domain, via Wikimedia Commons."
+  },
+  "stacks": {
+    "title": "Stacks of Wheat (End of Summer)",
+    "author": "Claude Monet",
+    "licence": "CC0",
+    "source": "CC0, Art Institute of Chicago",
+    "page": "https://www.artic.edu/artworks/64818",
+    "file": "stacks.jpg",
+    "credit": "Claude Monet, Stacks of Wheat (End of Summer) (1890 to 1891). The Art Institute of Chicago, CC0 public domain."
+  },
+  "childbath": {
+    "title": "The Child's Bath",
+    "author": "Mary Cassatt",
+    "licence": "CC0",
+    "source": "CC0, Art Institute of Chicago",
+    "page": "https://www.artic.edu/artworks/111442",
+    "file": "childbath.jpg",
+    "credit": "Mary Cassatt, The Child's Bath (1893). The Art Institute of Chicago, CC0 public domain."
+  },
+  "seurat": {
+    "title": "A Sunday on La Grande Jatte — 1884",
+    "author": "Georges Seurat",
+    "licence": "CC0",
+    "source": "CC0, Art Institute of Chicago",
+    "page": "https://www.artic.edu/artworks/27992",
+    "file": "seurat.jpg",
+    "credit": "Georges Seurat, A Sunday on La Grande Jatte (1884 to 1886). The Art Institute of Chicago, CC0 public domain."
+  },
+  "cezanne": {
+    "title": "The Basket of Apples",
+    "author": "Paul Cezanne",
+    "licence": "CC0",
+    "source": "CC0, Art Institute of Chicago",
+    "page": "https://www.artic.edu/artworks/111436",
+    "file": "cezanne.jpg",
+    "credit": "Paul Cézanne, The Basket of Apples (c. 1893). The Art Institute of Chicago, CC0 public domain."
+  },
+  "starry": {
+    "title": "Van Gogh - Starry Night - Google Art Project.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+    "file": "starry.jpg",
+    "credit": "Vincent van Gogh, The Starry Night (1889), Museum of Modern Art, New York. Public domain, via Wikimedia Commons."
+  },
+  "munch": {
+    "title": "Edvard Munch, 1893, The Scream, oil, tempera and pastel on cardboard, 91 x 73 cm, National Gallery of Norway.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg",
+    "file": "munch.jpg",
+    "credit": "Edvard Munch, The Scream (1893), National Museum, Oslo. Public domain, via Wikimedia Commons."
+  },
+  "klint": {
+    "title": "Hilma af Klint - Group IX SUW, The Swan No. 1 (13947).jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_-_Group_IX_SUW,_The_Swan_No._1_(13947).jpg",
+    "file": "klint.jpg",
+    "credit": "Hilma af Klint, Group IX/SUW, The Swan, No. 1 (1915), Hilma af Klint Foundation, Stockholm. Public domain, via Wikimedia Commons."
+  },
+  "kandinsky": {
+    "title": "Improvisation No. 30 (Cannons)",
+    "author": "Vasily Kandinsky",
+    "licence": "CC0",
+    "source": "CC0, Art Institute of Chicago",
+    "page": "https://www.artic.edu/artworks/8991",
+    "file": "kandinsky.jpg",
+    "credit": "Vasily Kandinsky, Improvisation No. 30 (Cannons) (1913). The Art Institute of Chicago, CC0 public domain."
+  },
+  "malevich": {
+    "title": "Kazimir Malevich, 1915, Black Suprematic Square, oil on linen canvas, 79.5 x 79.5 cm, Tretyakov Gallery, Moscow.jpg",
+    "licence": "Public domain",
+    "source": "commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Kazimir_Malevich,_1915,_Black_Suprematic_Square,_oil_on_linen_canvas,_79.5_x_79.5_cm,_Tretyakov_Gallery,_Moscow.jpg",
+    "file": "malevich.jpg",
+    "credit": "Kazimir Malevich, Black Square (1915), Tretyakov Gallery, Moscow. Public domain, via Wikimedia Commons."
+  },
+  "mondrian": {
+    "title": "Lozenge Composition with Yellow, Black, Blue, Red, and Gray",
+    "author": "Piet Mondrian",
+    "licence": "CC0",
+    "source": "CC0, Art Institute of Chicago",
+    "page": "https://www.artic.edu/artworks/109819",
+    "file": "mondrian.jpg",
+    "credit": "Piet Mondrian, Lozenge Composition with Yellow, Black, Blue, Red, and Gray (1921). The Art Institute of Chicago, CC0 public domain."
+  }
+}
