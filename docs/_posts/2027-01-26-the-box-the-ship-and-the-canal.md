@@ -13,8 +13,8 @@ identifier: "urn:uuid:f90dabe0-822f-58b1-aa88-8c577dfe7ba9"
 preview_slug: "Spices, Boxes, Chokepoints"
 preview_text: "Over 80 per cent of everything traded travels by sea, and almost nobody notices until a ship gets stuck. From a pharaoh with pepper up his nose to the steel box that remade the world and the narrow straits it all depends on: how global trade was built, who paid for it, and why it breaks."
 preview_image: "/assets/essays/the-box-the-ship-and-the-canal/images/preview_1200x630.jpg"
-epub_download: ""
-word_count: 0
+epub_download: "/assets/essays/the-box-the-ship-and-the-canal/the-box-the-ship-and-the-canal.epub"
+word_count: 9419
 toc: true
 toc-depth: 2
 layout: "essay"

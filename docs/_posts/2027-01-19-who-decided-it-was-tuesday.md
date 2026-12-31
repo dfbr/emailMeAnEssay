@@ -13,8 +13,8 @@ identifier: "urn:uuid:57e3a9cf-2db7-57c4-a865-fe6e679f2ab7"
 preview_slug: "Calendars, Clocks, Chaos"
 preview_text: "There is nothing Tuesdayish in the sky. So who decided? The answer involves Babylonian accountants, a dictator, a pope, several railway companies, a man annoyed by golfers and a committee that has just abolished the leap second. A history of time, in which almost every rule turns out to be an accident."
 preview_image: "/assets/essays/who-decided-it-was-tuesday/images/preview_1200x630.jpg"
-epub_download: ""
-word_count: 0
+epub_download: "/assets/essays/who-decided-it-was-tuesday/who-decided-it-was-tuesday.epub"
+word_count: 9405
 toc: true
 toc-depth: 2
 layout: "essay"

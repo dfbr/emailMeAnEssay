@@ -13,8 +13,8 @@ identifier: "urn:uuid:7a7388a8-61ac-56e4-85da-bf71d7cb66aa"
 preview_slug: "Coins, Bubbles, Trust"
 preview_text: "A banknote is a promise, a coin is a rumour in metal, and your bank balance is a number that everyone has agreed to believe. A lively history of money, from Mesopotamian beer tabs and the stone at the bottom of the sea to Weimar wheelbarrows, Bretton Woods and Bitcoin."
 preview_image: "/assets/essays/the-promise-to-pay/images/preview_1200x630.jpg"
-epub_download: ""
-word_count: 0
+epub_download: "/assets/essays/the-promise-to-pay/the-promise-to-pay.epub"
+word_count: 9770
 toc: true
 toc-depth: 2
 layout: "essay"

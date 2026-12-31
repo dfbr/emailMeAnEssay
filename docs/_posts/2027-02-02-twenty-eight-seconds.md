@@ -13,8 +13,8 @@ identifier: "urn:uuid:24d358ac-8246-5f28-98bb-ed737e472536"
 preview_slug: "Caves, Canvases, Bananas"
 preview_text: "The average visitor gives a masterpiece 28 seconds, mostly wondering what they are supposed to be seeing. This is a history of art from the first hand on a cave wall to a banana taped to a gallery one, with the few things you need to know at each stop so that you can see what is there."
 preview_image: "/assets/essays/twenty-eight-seconds/images/preview_1200x630.jpg"
-epub_download: ""
-word_count: 0
+epub_download: "/assets/essays/twenty-eight-seconds/twenty-eight-seconds.epub"
+word_count: 10628
 toc: true
 toc-depth: 2
 layout: "essay"

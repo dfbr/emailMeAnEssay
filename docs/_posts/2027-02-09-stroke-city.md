@@ -13,8 +13,8 @@ identifier: "urn:uuid:91733659-5c3e-5fcb-bd6c-42c69fd37eea"
 preview_slug: "Saints, Famine, Peace"
 preview_text: "One city, two names and four hundred years of argument. A history of the whole island of Ireland: the monks and the Vikings, conquest and plantation, the Great Famine that emptied it, the Rising and partition, the thirty years of the Troubles, and the untidy, remarkable peace that followed."
 preview_image: "/assets/essays/stroke-city/images/preview_1200x630.jpg"
-epub_download: ""
-word_count: 0
+epub_download: "/assets/essays/stroke-city/stroke-city.epub"
+word_count: 13205
 toc: true
 toc-depth: 2
 layout: "essay"

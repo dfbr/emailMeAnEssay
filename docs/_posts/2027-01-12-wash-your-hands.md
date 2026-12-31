@@ -13,8 +13,8 @@ identifier: "urn:uuid:94b6fca1-e860-50bc-b1f0-f5d7cefb2f85"
 preview_slug: "Germs, Pumps, Penicillin"
 preview_text: "For two thousand years doctors blamed bad smells, bad blood and Saturn. Then a draper, a milkmaid, a map of Soho and a bowl of chlorinated lime changed everything. The story of germs, the people who found them, the people who refused to believe them, and why the germs are fighting back."
 preview_image: "/assets/essays/wash-your-hands/images/preview_1200x630.jpg"
-epub_download: ""
-word_count: 0
+epub_download: "/assets/essays/wash-your-hands/wash-your-hands.epub"
+word_count: 9515
 toc: true
 toc-depth: 2
 layout: "essay"
